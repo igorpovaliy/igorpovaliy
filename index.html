@@ -20,6 +20,12 @@ ym(114263289, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   <meta name="description" content="Получите 7 дней доступа к обучению вайбкодингу: создавайте сайты, упаковывайте соцсети и собирайте ИИ-помощников.">
   <meta property="og:title" content="Вайбкодинг — создавай с ИИ">
   <meta property="og:description" content="Подпишитесь на канал MAX и получите 7 дней доступа к обучению вайбкодингу.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://igorpovaliy.github.io/igorpovaliy/">
+  <meta property="og:image" content="https://igorpovaliy.github.io/igorpovaliy/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Вайбкодинг — создавай с ИИ</title>
   <style>
     :root {
@@ -293,6 +299,35 @@ ym(114263289, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
     }
     .journey-item h3 { margin: 1px 0 5px; font-size: 15px; }
     .journey-item p { margin: 0; color: var(--muted); font-size: 13px; }
+    .author { padding-bottom: 84px; }
+    .author-card {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 32px 36px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(22, 27, 44, .9), rgba(15, 18, 30, .84));
+    }
+    .author-photo {
+      width: 96px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(155, 123, 255, .35);
+      background: linear-gradient(145deg, rgba(150, 126, 255, .32), rgba(58, 76, 126, .28));
+      color: #e8e5ff;
+      font-size: 30px;
+      font-weight: 760;
+      letter-spacing: -.03em;
+      object-fit: cover;
+    }
+    .author-card h2 { margin: 10px 0 8px; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; letter-spacing: -.05em; }
+    .author-card p { margin: 0; color: var(--muted); font-size: 14px; }
     .gift { padding-top: 20px; }
     .gift-panel {
       overflow: hidden;
@@ -349,6 +384,7 @@ ym(114263289, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
     summary::after { content: "+"; color: var(--blue); font-size: 22px; font-weight: 400; }
     details[open] summary::after { content: "−"; }
     details p { max-width: 680px; margin: -4px 0 20px; color: var(--muted); font-size: 14px; }
+    details p a, .note a { color: #c4b5ff; }
     .final-cta { padding: 0 0 100px; text-align: center; }
     .final-cta h2 { margin: 0 auto 15px; max-width: 650px; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -.06em; }
     .final-cta p { margin-bottom: 24px; color: var(--muted); }
@@ -398,6 +434,9 @@ ym(114263289, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
       .journey-intro { position: static; }
       .journey-item { grid-template-columns: 42px 1fr; gap: 12px; }
       .day { width: 38px; height: 38px; }
+      .author { padding-bottom: 60px; }
+      .author-card { grid-template-columns: 1fr; gap: 16px; padding: 27px 22px; }
+      .author-photo { width: 72px; font-size: 24px; }
       .gift { padding-top: 0; }
       .gift-panel { grid-template-columns: 1fr; gap: 25px; padding: 27px 22px; }
       .gift-panel::after { right: -4%; top: -22px; font-size: 220px; }
@@ -493,7 +532,7 @@ ym(114263289, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
         <article class="card">
           <div class="card-icon" aria-hidden="true">✳</div>
           <h3>Создать ИИ-помощника</h3>
-          <p>Собрать помощника, который поддерживает ответы на вопросы и задачи продаж.</p>
+          <p>Собрать помощника, который отвечает на вопросы клиентов и помогает продавать.</p>
         </article>
       </div>
     </section>
@@ -512,7 +551,7 @@ ym(114263289, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
           </article>
           <article class="journey-item">
             <div class="day">02</div>
-            <div><h3>Начните свой первый проект</h3><p>Выберите идею и соберите её первые экран или прототип.</p></div>
+            <div><h3>Начните свой первый проект</h3><p>Выберите идею и соберите её первый экран или прототип.</p></div>
           </article>
           <article class="journey-item">
             <div class="day">03</div>
@@ -528,12 +567,23 @@ ym(114263289, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
           </article>
           <article class="journey-item">
             <div class="day">06</div>
-            <div><h3>Изучите модель перепродажи</h3><p>Узнайте, как устроены курсы с правами перепродажи и что разрешает лицензия.</p></div>
+            <div><h3>Изучите модель перепродажи</h3><p>Узнайте, как устроены курсы со 100% правами перепродажи и как продавать их своей аудитории.</p></div>
           </article>
           <article class="journey-item">
             <div class="day">07</div>
             <div><h3>Решите, что делать дальше</h3><p>Оцените материалы и примите самостоятельное решение о полном курсе.</p></div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap author" id="author" aria-labelledby="author-title">
+      <div class="author-card">
+        <div class="author-photo" aria-hidden="true">ИП</div>
+        <div>
+          <span class="eyebrow">Кто ведёт</span>
+          <h2 id="author-title">Игорь Повалий</h2>
+          <p>Веду бизнес-блог «Заработок в сети интернет» и канал в MAX про ИИ и заработок. Сам не программист: страницы, рассылки и подарки собираю с помощью нейросетей. Эта страница тоже сделана так.</p>
         </div>
       </div>
     </section>
@@ -553,7 +603,7 @@ ym(114263289, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
           <p>Бесплатный пробный доступ на 7 дней</p>
         </div>
       </div>
-      <p class="note">Внутри обучения есть бесплатные и платные уроки. Условия доступа и стоимость полного курса указаны на платформе Goodly.pro. Покупка курса и потенциальный доход от его перепродажи не гарантируются.</p>
+      <p class="note">Часть уроков открыта бесплатно, чтобы вы познакомились с курсом. Полный курс платный: что в него входит и на каких условиях, написано на <a href="https://igjrpovaliy.goodly.pro/store/1h3f7477" target="_blank" rel="noopener noreferrer">странице курса</a>.</p>
     </section>
 
     <section class="wrap section" id="faq">
@@ -572,11 +622,11 @@ ym(114263289, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
         </details>
         <details>
           <summary>Все уроки бесплатные?</summary>
-          <p>В обучении есть и бесплатные, и платные уроки. Условия и стоимость платных материалов показываются на платформе; покупать их не обязательно, чтобы изучить доступные бесплатные уроки.</p>
+          <p>Нет. Часть уроков открыта бесплатно, чтобы вы познакомились с вайбкодингом и поняли, подходит ли вам формат. Полный курс платный. Что в него входит, написано на <a href="https://igjrpovaliy.goodly.pro/store/1h3f7477" target="_blank" rel="noopener noreferrer">странице курса</a>.</p>
         </details>
         <details>
           <summary>Можно ли перепродавать курс?</summary>
-          <p>Для курса заявлены права перепродажи. Перед продажей ознакомьтесь с лицензией на Goodly.pro: именно она определяет правила, условия и объём предоставленных прав. Доход от перепродажи не гарантируется.</p>
+          <p>Да. Вместе с полным курсом вы получаете 100% права перепродажи на «Вайбкодинг». Бонусом идёт курс «Контент-заводы», уроки по нему появятся позже. Все условия — на <a href="https://igjrpovaliy.goodly.pro/gw/room/vibecode245820" target="_blank" rel="noopener noreferrer">бесплатном вебинаре</a>.</p>
         </details>
         <details>
           <summary>Что делать, если у меня ещё нет канала MAX?</summary>
@@ -599,6 +649,7 @@ ym(114263289, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
     <div class="wrap footer-inner">
       <a class="brand" href="#" aria-label="Вайбкодинг — на главную"><span class="brand-mark" aria-hidden="true">✳</span><span>вайб<span class="gradient-text">/код</span></span></a>
       <span>Обучающий проект о вайбкодинге · <a href="https://max.ru/channel_igorpovaliy" target="_blank" rel="noopener noreferrer">Мы в MAX</a></span>
+      <span>Сайт использует Яндекс.Метрику и cookie · <a href="privacy.html">Политика конфиденциальности</a></span>
     </div>
   </footer>
 </body>

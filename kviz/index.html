@@ -8,12 +8,14 @@
 <style>
 /* ================================================================
    НАСТРОЙКА: ссылка, куда ведёт кнопка «Получить гайд».
-   Сюда вставить ссылку на страницу подписки в GOODLY.PRO,
-   где человек оставляет почту и получает гайд письмом.
+   3.12.2026: модуль рассылок GOODLY.PRO на паузе, поэтому кнопка
+   временно открывает PDF напрямую. Когда рассылки заработают,
+   вернуть страницу подписки (копия: index-s-podpiskoy.html):
+   https://igjrpovaliy.goodly.pro/page/pervaya-rassylka
    ================================================================ */
 </style>
 <script>
-const SUBSCRIBE_URL = 'https://igjrpovaliy.goodly.pro/page/pervaya-rassylka'; // страница подписки на гайд в GOODLY.PRO
+const SUBSCRIBE_URL = 'https://igorpovaliy.github.io/igorpovaliy/kviz/gajd-pervaya-rassylka.pdf'; // временно: PDF напрямую (рассылки GOODLY.PRO на паузе)
 </script>
 <style>
 *{box-sizing:border-box}
@@ -88,7 +90,7 @@ h1 span{color:#f0c35a}
       <div>В конце — бесплатный гайд <b>«Первая рассылка за один вечер»</b>: 6 шагов, готовые промпты для нейросети и чек-лист.</div>
     </div>
     <div class="orbit"><button class="btn" id="go">Пройти тест</button></div>
-    <p class="note">Без регистрации. Почту попросим только в конце, чтобы отправить гайд.</p>
+    <p class="note">Без регистрации и без почты. В конце — гайд в подарок.</p>
   </section>
 
   <!-- ВОПРОСЫ -->
@@ -114,8 +116,8 @@ h1 span{color:#f0c35a}
       <li>12 шаблонов заголовков писем</li>
       <li>пошаговый запуск и чек-лист из 14 пунктов</li>
     </ul>
-    <div class="orbit"><a class="btn" id="getGuide" href="#">Получить гайд бесплатно</a></div>
-    <p class="note">Сначала придёт письмо «Подтвердите подписку»: нажмите в нём кнопку, и гайд придёт следом. Если письма нет, загляните в «Спам». Отписаться можно в один клик.</p>
+    <div class="orbit"><a class="btn" id="getGuide" href="#" target="_blank" rel="noopener">Получить гайд бесплатно</a></div>
+    <p class="note">Гайд откроется сразу, без регистрации: PDF на 12 страниц. Сохраните его себе, чтобы не потерять.</p>
     <button class="back" id="again">↻ Пройти заново</button>
   </section>
 

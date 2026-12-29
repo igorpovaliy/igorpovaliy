@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Нарды: соперник, который всегда дома</title>
+<meta name="description" content="Длинные нарды прямо в браузере. Бесплатно, без регистрации и установки.">
+<style>
+:root{--ink:#fff7ea;--soft:#c9d8f2;--night:#142a5c;--night2:#0d1c42;--wood:#8a4b22;--wood2:#6d3817;--felt:#f3d6a2;--sea:#1a9c97;--sun:#ef7d2d;--go:#ffd23f;--light:#fff6e2;--dark:#b3173c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#2f5bb0,var(--night) 45%,var(--night2));background-color:var(--night2);min-height:100vh;color:var(--ink);font:18px/1.45 "Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:14px 10px 32px}
+h1{font-size:clamp(25px,5.4vw,40px);line-height:1.12;margin:4px 0 4px;text-wrap:balance}
+.sub{margin:0 0 12px;color:var(--soft)}
+.score{display:flex;justify-content:space-between;gap:8px;margin:8px 2px;font-size:16px}
+.score b{font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:6px;background:var(--light);border:2px solid #cfae74}
+.dot.d{background:var(--dark);border-color:#ff8ea6}
+.board{background:linear-gradient(160deg,var(--wood),var(--wood2));padding:clamp(6px,1.6vw,16px);border-radius:14px;box-shadow:0 16px 40px #0007,inset 0 0 0 2px #c98a4a55}
+.row{display:grid;grid-template-columns:repeat(6,1fr) clamp(6px,2vw,20px) repeat(6,1fr);background:var(--felt)}
+.row.t{border-radius:6px 6px 0 0}.row.b{border-radius:0 0 6px 6px}
+.bar{background:var(--wood2)}
+.mid{background:var(--felt);display:flex;justify-content:center;align-items:center;gap:10px;min-height:66px;padding:4px;position:relative}
+.pt{appearance:none;border:0;padding:0;margin:0;background:none;position:relative;height:clamp(130px,min(38vw,25vh),300px);cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+.pt::before{content:"";position:absolute;left:8%;right:8%;height:82%;background:var(--sea)}
+.pt.alt::before{background:var(--sun)}
+.t .pt::before{top:0;clip-path:polygon(0 0,100% 0,50% 100%)}
+.b .pt::before{bottom:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pt:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--go);outline-offset:2px;z-index:5}
+.ch{position:absolute;left:4%;width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0000 34%,#c9a76288 36%,#0000 42%),var(--light);box-shadow:0 2px 4px #0006,inset 0 0 0 2px #cfae74;pointer-events:none}
+.ch.d{background:radial-gradient(circle,#0000 34%,#ff9db288 36%,#0000 42%),var(--dark);box-shadow:0 2px 4px #0006,inset 0 0 0 2px #7d0c27}
+.ch span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:clamp(13px,3vw,20px);color:#5a3510}
+.ch.d span{color:#fff}
+.can .ch:last-child{box-shadow:0 0 0 3px var(--night),0 0 0 6px var(--go)}
+.sel .ch:last-child{transform:scale(1.1);box-shadow:0 0 0 3px var(--night),0 0 0 7px #fff}
+.to::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:#ffe135d9;box-shadow:inset 0 0 0 4px var(--night)}
+.die{width:52px;height:52px;border-radius:11px;background:#fff;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px;box-shadow:0 3px 6px #0005}
+.die i{border-radius:50%;margin:1.5px}.die i.on{background:#1b2340}
+.die.used{opacity:.32}
+.die.sm{width:40px;height:40px;padding:6px}
+.msg{min-height:54px;margin:12px 2px 10px;font-size:20px;font-weight:600;text-align:center;display:grid;place-items:center}
+.act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:58px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 24px;min-height:56px;cursor:pointer;background:var(--go);color:#2a1a00;text-decoration:none;display:inline-grid;place-items:center}
+.btn:hover{background:#ffe07a}
+.btn.q{background:#ffffff1f;color:var(--ink)}.btn.q:hover{background:#ffffff33}
+.btn[hidden]{display:none}
+.set{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:18px 0}
+.set label{display:flex;gap:8px;align-items:center}
+select{font:inherit;padding:10px;border-radius:10px;border:0;background:#fff;color:#1b2340;min-height:48px}
+details{background:#ffffff14;border-radius:12px;padding:12px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+li{margin:6px 0}
+.made{border-top:2px solid #ffffff2b;padding-top:18px;margin-top:22px;text-align:center}
+.made p{max-width:34em;margin:0 auto 14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Нарды: соперник, который всегда дома</h1>
+<p class="sub">Длинные нарды. Ваши шашки светлые.</p>
+<div class="score"><span><i class="dot"></i>Вы вывели: <b id="offA">0</b>/15</span><span><i class="dot d"></i>Соперник: <b id="offB">0</b>/15</span></div>
+<div class="board">
+<div class="row t" id="top"></div>
+<div class="mid" id="dice" aria-label="Кубики"></div>
+<div class="row b" id="bot"></div>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="act">
+<button class="btn" id="roll" hidden>Бросить кубики</button>
+<button class="btn" id="off" hidden>Вывести шашку</button>
+<button class="btn" id="done" hidden>Ход сделан</button>
+<button class="btn q" id="undo" hidden>Отменить</button>
+<button class="btn" id="again" hidden>Сыграть ещё</button>
+</div>
+<div class="set">
+<label>Соперник <select id="level"><option value="1">помягче</option><option value="2" selected>посильнее</option></select></label>
+<button class="btn q" id="fresh">Новая партия</button>
+<span id="wins"></span>
+</div>
+<details><summary>Как играть</summary>
+<ul>
+<li>Все ваши шашки стоят справа вверху. Это «голова». Они идут налево, потом вниз и направо.</li>
+<li>Дом у вас справа внизу. Соберите там все 15 шашек и выводите их с доски. Кто вывел первым, тот победил.</li>
+<li>Подсвеченной шашкой можно ходить. Нажмите на неё, потом на жёлтое поле.</li>
+<li>С головы за ход снимают одну шашку. Если в самом первом ходе выпало 3–3, 4–4 или 6–6, можно две.</li>
+<li>На поле, где стоит хотя бы одна чужая шашка, встать нельзя.</li>
+<li>Выпал дубль: ходите четыре раза.</li>
+<li>Стену из шести шашек подряд можно строить, только если хотя бы одна шашка соперника уже прошла вперёд неё.</li>
+</ul></details>
+<div class="made">
+<p>Эту игру собрала нейросеть по просьбе на обычном русском языке. Код руками никто не писал.</p>
+<a class="btn q" href="https://igjrpovaliy.goodly.pro/gw/room/vibecode245820">Как собрать своё: бесплатный вебинар</a>
+</div>
+</main>
+<script id="engine">
+// Позиции каждого игрока считаются по его пути: 0 — голова, 18–23 — дом, 24 — выведена
+function start(){const m=()=>{const a=Array(25).fill(0);a[0]=15;return a};return [m(),m()]}
+function copy(P){return [P[0].slice(),P[1].slice()]}
+function wall(P,w,p){ // запрещённая стена из шести, если впереди неё нет чужих
+  const me=P[w],op=P[1-w];
+  for(let s=p-5;s<=p;s++){let all=true;for(let i=0;i<6;i++)if(!me[(s+i+24)%24]){all=false;break}
+    if(!all)continue;
+    const o=((s+24)%24+12)%24;if(o>18)continue; // для соперника это не сплошная стена
+    let ahead=false;for(let q=o+6;q<=24;q++)if(op[q])ahead=true;
+    if(!ahead)return true}
+  return false}
+function step(P,w,from,d){const Q=copy(P);Q[w][from]--;Q[w][Math.min(24,from+d)]++;return Q}
+function can(P,w,from,d,head){
+  const me=P[w];if(!me[from]||from>23)return false;
+  if(from===0&&head<1)return false;
+  const to=from+d;
+  if(to<24){if(P[1-w][(to+12)%24])return false;return !wall(step(P,w,from,d),w,to)}
+  for(let i=0;i<18;i++)if(me[i])return false;
+  if(to===24)return true;
+  for(let i=18;i<from;i++)if(me[i])return false;
+  return true}
+function rest(dice,d){const r=dice.slice();r.splice(r.indexOf(d),1);return r}
+function raw(P,w,dice,head){const out=[];for(const d of new Set(dice))for(let f=0;f<24;f++)if(can(P,w,f,d,head))out.push({f,d});return out}
+function depth(P,w,dice,head,memo){
+  if(!dice.length)return 0;
+  const k=P[w].join()+'|'+dice.join()+'|'+head;if(memo.has(k))return memo.get(k);
+  let b=0;for(const m of raw(P,w,dice,head)){b=Math.max(b,1+depth(step(P,w,m.f,m.d),w,rest(dice,m.d),head-(m.f===0?1:0),memo));if(b===dice.length)break}
+  memo.set(k,b);return b}
+function legal(P,w,dice,head,memo=new Map()){
+  const best=depth(P,w,dice,head,memo);if(!best)return [];
+  let ms=raw(P,w,dice,head).filter(m=>1+depth(step(P,w,m.f,m.d),w,rest(dice,m.d),head-(m.f===0?1:0),memo)===best);
+  if(best===1&&dice.length===2&&dice[0]!==dice[1]){const hi=Math.max(...dice);if(ms.some(m=>m.d===hi))ms=ms.filter(m=>m.d===hi)}
+  return ms}
+function headLimit(turns,dice){return turns===0&&dice.length===4&&[3,4,6].includes(dice[0])?2:1}
+function rate(P,w){
+  const me=P[w],op=P[1-w];let s=0,opBack=24;
+  for(let i=0;i<24;i++)if(op[i]){opBack=i;break}
+  let contact=false;for(let i=0;i<24;i++)if(me[i]){const o=(i+12)%24;if(o>opBack)contact=true}
+  for(let i=0;i<=24;i++)s+=me[i]*i*.25;
+  s+=me[24]*4;for(let i=18;i<24;i++)s+=me[i]*1.2;
+  s-=me[0]*2.2;
+  if(contact){let run=0;
+    for(let i=1;i<24;i++){const o=(i+12)%24;
+      if(me[i]&&o>opBack){s+=i<6?1.5:i<12?2.6:i<18?3:.4;run++;s+=run*.9}else run=0;
+      if(me[i]>3)s-=(me[i]-3)*.8}
+    for(let d=1;d<=6;d++){let n=0;for(let f=0;f<24;f++)if(op[f]&&f+d<24&&!me[(f+d+12)%24])n++;s+=n===0?5:n===1?2:0}}
+  for(let i=0;i<18;i++)if(!contact&&me[i])s-=.6*me[i];
+  return s}
+function think(P,w,dice,head,level,rnd=Math.random){
+  const memo=new Map(),seen=new Set();let best=null,bs=-1e9;
+  (function go(Q,ds,h,path){
+    const k=Q[w].join()+'|'+ds.join()+'|'+h;if(seen.has(k))return;seen.add(k);
+    const ms=legal(Q,w,ds,h,memo);
+    if(!ms.length){const v=rate(Q,w)+(level===1?rnd()*14:rnd()*.2);if(v>bs){bs=v;best=path}return}
+    for(const m of ms)go(step(Q,w,m.f,m.d),rest(ds,m.d),h-(m.f===0?1:0),[...path,m])
+  })(P,dice,head,[]);
+  return best||[]}
+</script>
+<script>
+const $=id=>document.getElementById(id),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mem={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const cube=()=>{const a=new Uint8Array(1);do crypto.getRandomValues(a);while(a[0]>=252);return a[0]%6+1};
+let G,sel=null,game=0;
+const cols=[];
+function build(){
+  const mk=i=>{const b=document.createElement('button');b.className='pt'+(i%2?' alt':'');b.onclick=()=>tap(i);cols[i]=b;return b};
+  const bar=()=>{const d=document.createElement('div');d.className='bar';return d};
+  for(let i=11;i>=0;i--){$('top').append(mk(i));if(i===6)$('top').append(bar())}
+  for(let i=12;i<24;i++){$('bot').append(mk(i));if(i===17)$('bot').append(bar())}}
+function moves(){return G.phase==='move'?legal(G.P,0,G.dice,G.head):[]}
+function word(n){const a=n%10,b=n%100;return a===1&&b!==11?'шашка':a>1&&a<5&&(b<12||b>14)?'шашки':'шашек'}
+function draw(){
+  const ms=moves(),from=new Set(ms.map(m=>m.f)),to=sel===null?[]:ms.filter(m=>m.f===sel).map(m=>m.f+m.d);
+  for(let i=0;i<24;i++){const a=G.P[0][i],b=G.P[1][(i+12)%24],n=a||b,c=cols[i],top=i<12;
+    c.className='pt'+(i%2?' alt':'')+(from.has(i)&&sel===null?' can':'')+(sel===i?' sel':'')+(to.includes(i)?' to':'');
+    c.innerHTML='';
+    const H=c.clientHeight,S=c.clientWidth*.92,gap=n>1?Math.min(S*.98,(H*.94-S)/(n-1)):0;
+    for(let k=0;k<n;k++){const e=document.createElement('div');e.className='ch'+(b?' d':'');e.style[top?'top':'bottom']=k*gap+'px';
+      if(k===n-1&&n>4)e.innerHTML='<span>'+n+'</span>';c.append(e)}
+    c.setAttribute('aria-label','Поле '+(i+1)+': '+(n?n+' '+word(n)+(a?' ваши':' соперника'):'пусто')+(to.includes(i)?', можно поставить сюда':from.has(i)?', можно ходить':''))}
+  $('offA').textContent=G.P[0][24];$('offB').textContent=G.P[1][24];
+  $('dice').innerHTML='';const left=G.dice.slice();
+  for(const d of G.shown){const e=document.createElement('div'),j=left.indexOf(d);
+    e.className='die'+(G.shown.length>2?' sm':'')+(j<0?' used':'');if(j>=0)left.splice(j,1);
+    const on={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[d];
+    for(let q=0;q<9;q++){const s=document.createElement('i');if(on.includes(q))s.className='on';e.append(s)}
+    e.setAttribute('role','img');e.setAttribute('aria-label','Кубик '+d);$('dice').append(e)}
+  $('roll').hidden=G.phase!=='roll';$('off').hidden=!to.some(t=>t>=24);
+  $('undo').hidden=!(G.phase==='move'&&G.past.length);
+  $('done').hidden=!(G.phase==='move'&&!ms.length);
+  $('again').hidden=G.phase!=='over'}
+function say(t){$('msg').textContent=t}
+function wins(){const w=mem.get('nardy-wins')||[0,0];$('wins').textContent='Счёт партий: '+w[0]+' : '+w[1]}
+function save(){mem.set('nardy-game',G)}
+function shift(w,m){ // ход с движением шашки
+  const abs=p=>w?(p+12)%24:p,c=cols[abs(m.f)].lastChild,r=c&&c.getBoundingClientRect();
+  G.P=step(G.P,w,m.f,m.d);G.dice=rest(G.dice,m.d);if(m.f===0)G.head--;sel=null;draw();
+  const t=m.f+m.d;if(calm||!r||t>=24)return;
+  const e=cols[abs(t)].lastChild,z=e.getBoundingClientRect();
+  e.style.zIndex=9;e.animate([{transform:`translate(${r.left-z.left}px,${r.top-z.top}px)`},{transform:'none'}],{duration:420,easing:'ease-out'})}
+function throwDice(){const a=cube(),b=cube();G.dice=a===b?[a,a,a,a]:[a,b];G.shown=G.dice.slice()}
+function mine(){G.turn=0;G.phase='roll';G.dice=[];draw();save();say('Ваш ход. Бросайте кубики.')}
+$('roll').onclick=async()=>{const g=game;throwDice();G.head=headLimit(G.turns[0],G.dice);G.past=[];G.phase='move';sel=null;draw();save();
+  if(!moves().length){G.phase='cpu';draw();say('Ходить некуда, ход переходит сопернику.');await wait(1900);if(g===game)pass()}
+  else say(G.dice.length>2?'Дубль! Ходите четыре раза.':'Нажмите на подсвеченную шашку.')};
+function play(m){G.past.push({P:copy(G.P),dice:G.dice.slice(),head:G.head});shift(0,m);save();
+  if(G.P[0][24]===15)return finish(0);
+  if(!moves().length)say(G.dice.length?'Больше ходить некуда. Нажмите «Ход сделан».':'Нажмите «Ход сделан» или отмените.');
+  else say('Теперь следующая шашка.')}
+function tap(i){if(G.phase!=='move')return;const ms=moves();
+  if(sel!==null){const m=ms.find(m=>m.f===sel&&m.f+m.d===i);if(m)return play(m)}
+  if(i===sel)sel=null;
+  else if(ms.some(m=>m.f===i)){sel=i;say(ms.some(m=>m.f===i&&i+m.d<24)?'Теперь нажмите на жёлтое поле.':'Нажмите «Вывести шашку».')}
+  else if(G.P[0][i]&&i===0&&G.head<1)say('С головы в этом ходу уже снимали.');
+  else if(G.P[0][i])say('Этой шашкой сейчас не пойти. Выберите подсвеченную.');
+  draw()}
+$('off').onclick=()=>{const m=moves().filter(m=>m.f===sel&&m.f+m.d>=24).sort((a,b)=>a.d-b.d)[0];if(m)play(m)};
+$('undo').onclick=()=>{const u=G.past.pop();Object.assign(G,u);sel=null;draw();save();say('Ход отменён. Выберите шашку.')};
+$('done').onclick=()=>{if(!moves().length)pass()};
+function pass(){G.turns[0]++;G.past=[];sel=null;cpu()}
+async function cpu(){const g=game;G.turn=1;G.phase='cpu';G.dice=[];G.shown=[];draw();save();say('Соперник бросает кубики…');await wait(700);if(g!==game)return;
+  throwDice();G.head=headLimit(G.turns[1],G.dice);draw();await wait(800);if(g!==game)return;
+  const plan=think(G.P,1,G.dice,G.head,+$('level').value);
+  say(plan.length?'Соперник ходит…':'Сопернику некуда ходить!');if(!plan.length)await wait(1300);
+  for(const m of plan){if(g!==game)return;shift(1,m);if(G.P[1][24]===15)return finish(1);await wait(750)}
+  if(g!==game)return;G.turns[1]++;mine()}
+function finish(w){G.phase='over';const mars=G.P[1-w][24]===0;const s=mem.get('nardy-wins')||[0,0];s[w]++;mem.set('nardy-wins',s);mem.set('nardy-game',null);wins();draw();
+  say(w?(mars?'Соперник выиграл марсом. Отыграетесь?':'Соперник успел первым. Ещё партию?'):(mars?'Марс! Соперник не вывел ни одной шашки.':'Вы победили!'))}
+async function fresh(){const g=++game;sel=null;G={P:start(),dice:[],shown:[],head:1,past:[],turns:[0,0],turn:0,phase:'cpu'};
+  let a,b;do{a=cube();b=cube()}while(a===b);
+  draw();say(`Жребий: у вас ${a}, у соперника ${b}. ${a>b?'Начинаете вы.':'Начинает соперник.'}`);await wait(1900);if(g!==game)return;
+  a>b?mine():cpu()}
+$('fresh').onclick=()=>{if(G.phase==='over'||!G.turns[0]||confirm('Начать новую партию? Эта не сохранится.'))fresh()};
+$('again').onclick=fresh;
+$('level').onchange=e=>mem.set('nardy-level',e.target.value);
+addEventListener('resize',()=>G&&draw());
+build();wins();if(mem.get('nardy-level'))$('level').value=mem.get('nardy-level');
+const old=mem.get('nardy-game');
+if(old&&old.P&&old.turns[0]+old.turns[1]>0){G=old;
+  if(G.turn===1||G.phase==='cpu')cpu();else{draw();say(G.phase==='roll'?'Продолжаем партию. Бросайте кубики.':moves().length?'Продолжаем партию. Ваш ход.':'Нажмите «Ход сделан».')}}
+else fresh();
+</script>
+</body>
+</html>
